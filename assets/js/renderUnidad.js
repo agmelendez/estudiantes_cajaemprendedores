@@ -88,25 +88,35 @@ const RenderUnidad = {
 
   renderEvidenceBlock(unidadId, unit) {
     const saved = Estado.datos.evidencias[unidadId] || { url: '', nota: '', archivoLocalName: '' };
+    const isCompartir = unit.tipo === 'compartir';
     
     return `
-      <div class="evidence-field-box">
-        <h4><i class="fas fa-folder-open" style="color: var(--ucr-blue);"></i> Registro de Evidencia</h4>
+      <div class="evidence-field-box" style="margin-top: 25px; border-top: 3px solid ${isCompartir ? 'var(--ucr-celeste)' : 'var(--ucr-blue)'};">
+        <h4><i class="fas ${isCompartir ? 'fa-share-alt' : 'fa-folder-open'}" style="color: var(--ucr-blue);"></i> ${isCompartir ? 'Registro de Participación (Padlet)' : 'Registro de Evidencia'}</h4>
         <p style="font-size: 0.88rem; color: var(--text-light); margin-bottom: 15px;">
-          ${unit.entregable ? `<strong>Entregable semanal:</strong> ${unit.entregable}<br>` : ''}
-          Pegue el enlace de su trabajo y agregue comentarios. Los datos se guardan **únicamente** en su navegador de forma local.
+          ${isCompartir ? 
+            `<strong>Actividad Principal:</strong> Comparta su reflexión y aportes en el enlace de Padlet provisto en la sección de arriba.<br>
+             <strong>Registro Local (Opcional):</strong> A continuación, si lo desea, puede pegar el enlace de su post de Padlet y registrar notas personales para guardarlas de forma privada en su portafolio en este navegador.` : 
+            `${unit.entregable ? `<strong>Entregable semanal:</strong> ${unit.entregable}<br>` : ''}
+             Pegue el enlace de su trabajo y agregue comentarios. Los datos se guardan **únicamente** en su navegador de forma local.`
+          }
         </p>
 
         <div style="margin-bottom: 15px;">
-          <label style="font-size: 0.88rem; font-weight: 700; color: var(--ucr-dark); display: block; margin-bottom: 5px;">Enlace de evidencia (Google Drive, Canva, Padlet, etc.):</label>
+          <label style="font-size: 0.88rem; font-weight: 700; color: var(--ucr-dark); display: block; margin-bottom: 5px;">
+            ${isCompartir ? 'Enlace a su publicación de Padlet (opcional):' : 'Enlace de evidencia (Google Drive, Canva, Padlet, etc.):'}
+          </label>
           <input type="url" id="evidence-url" class="interactive-input" style="margin: 0;" placeholder="https://..." value="${saved.url}">
         </div>
 
         <div style="margin-bottom: 15px;">
-          <label style="font-size: 0.88rem; font-weight: 700; color: var(--ucr-dark); display: block; margin-bottom: 5px;">Notas y reflexiones de la práctica:</label>
+          <label style="font-size: 0.88rem; font-weight: 700; color: var(--ucr-dark); display: block; margin-bottom: 5px;">
+            ${isCompartir ? 'Notas o reflexiones personales sobre lo compartido (opcional):' : 'Notas y reflexiones de la práctica:'}
+          </label>
           <textarea id="evidence-nota" class="interactive-input" style="margin: 0;" placeholder="Escriba aquí sus observaciones o los resultados obtenidos...">${saved.nota}</textarea>
         </div>
 
+        ${!isCompartir ? `
         <div style="margin-bottom: 15px;">
           <label style="font-size: 0.88rem; font-weight: 700; color: var(--ucr-dark); display: block; margin-bottom: 5px;">Archivo de soporte (opcional - registro local de metadatos):</label>
           <div style="display: flex; gap: 10px; align-items: center;">
@@ -115,12 +125,13 @@ const RenderUnidad = {
             <span id="evidence-file-name" style="font-size: 0.85rem; color: var(--text-light);">${saved.archivoLocalName || 'Ningún archivo seleccionado'}</span>
           </div>
         </div>
+        ` : ''}
 
         <div style="background-color: #fffaf0; border: 1px solid #ffe8cc; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; color: #d97706; margin-bottom: 15px;">
           <i class="fas fa-user-shield"></i> **Nota de Privacidad**: No incluya nombres de clientes, claves, correos reales ni datos financieros sensibles de terceros.
         </div>
 
-        <button type="button" id="btn-save-evidence" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;"><i class="fas fa-save"></i> Guardar Evidencia</button>
+        <button type="button" id="btn-save-evidence" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;"><i class="fas fa-save"></i> Guardar Registro</button>
         <span id="evidence-save-status" class="evidence-status ${saved.url || saved.nota ? 'saved' : 'pending'}" style="margin-left: 15px;">
           ${saved.url || saved.nota ? '<i class="fas fa-check"></i> Guardado en este navegador' : 'Pendiente de guardar'}
         </span>
@@ -129,61 +140,28 @@ const RenderUnidad = {
   },
 
   renderRubricBlock(semanaId) {
-    const rubric = App.rubrica;
-    if (!rubric) return "<p>Rúbrica no cargada.</p>";
-
-    // Load saved levels if any
-    const savedEvaluacion = Estado.datos.progreso.semanas[semanaId]?.autoevaluacion || {};
-
-    let tableHtml = `
-      <div class="rubric-eval-view" style="margin-top: 30px;">
-        <h4 style="font-size: 1.1rem; color: var(--ucr-dark); margin-bottom: 10px;"><i class="fas fa-clipboard-check"></i> Autoevaluación de la Semana</h4>
-        <p style="font-size: 0.88rem; color: var(--text-light); margin-bottom: 15px;">
-          Valore su entregable semanal seleccionando el nivel obtenido en cada uno de los cuatro criterios. Al finalizar, confirme abajo para declarar la semana completada.
+    return `
+      <div class="rubric-eval-view" style="margin-top: 20px; text-align: center; padding: 20px;">
+        <div style="font-size: 3.5rem; color: var(--accent-green); margin-bottom: 15px;">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h4 style="font-size: 1.35rem; color: var(--ucr-dark); margin-bottom: 10px; font-family: 'Montserrat', sans-serif;">
+          ¡Ha llegado al final de la semana de aprendizaje!
+        </h4>
+        <p style="font-size: 0.95rem; color: var(--text-light); max-width: 600px; margin: 0 auto 20px auto; line-height: 1.6;">
+          Ha completado con éxito todas las lecturas, retos prácticos y reflexiones diseñadas para esta semana. Declare la semana como completada a continuación para registrar su progreso.
         </p>
 
-        <div class="table-responsive">
-          <table class="rubric-table">
-            <thead>
-              <tr>
-                <th scope="col">Criterio</th>
-                <th scope="col">Inicial (1 pto)</th>
-                <th scope="col">Adecuado (2 ptos)</th>
-                <th scope="col">Sólido (3 ptos)</th>
-              </tr>
-            </thead>
-            <tbody>
-    `;
-
-    rubric.criterios.forEach(c => {
-      const selectedLevel = savedEvaluacion[c.id]; // 1, 2 or 3
-
-      tableHtml += `
-        <tr data-criterio-id="${c.id}">
-          <td class="rubric-criterion">${c.nombre}</td>
-          <td class="rubric-cell ${selectedLevel === 1 ? 'selected-level' : ''}" data-nivel="1">${c.inicial}</td>
-          <td class="rubric-cell ${selectedLevel === 2 ? 'selected-level' : ''}" data-nivel="2">${c.adecuado}</td>
-          <td class="rubric-cell ${selectedLevel === 3 ? 'selected-level' : ''}" data-nivel="3">${c.solido}</td>
-        </tr>
-      `;
-    });
-
-    tableHtml += `
-            </tbody>
-          </table>
-        </div>
-
-        <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
-          <div>
-            <strong style="color: #166534; display: block;">¿Listo para finalizar?</strong>
-            <span style="font-size: 0.85rem; color: #166534;">Debe seleccionar un nivel para cada uno de los 4 criterios antes de completar.</span>
-          </div>
-          <button type="button" id="btn-confirm-rubric" class="btn btn-primary" style="background-color: var(--accent-green); border: none;"><i class="fas fa-check-double"></i> Declarar Semana Completada</button>
+        <div style="background-color: #f8fafc; border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-md); max-width: 550px; margin: 0 auto; text-align: left; border-left: 4px solid var(--ucr-blue);">
+          <strong style="color: var(--ucr-dark); display: block; margin-bottom: 6px; font-size: 0.9rem;">
+            <i class="fas fa-info-circle" style="color: var(--ucr-blue);"></i> Nota sobre la evaluación académica:
+          </strong>
+          <span style="font-size: 0.85rem; color: var(--text-light); line-height: 1.5; display: block;">
+            Las matrices de rúbrica detalladas para la calificación docente de entregables se encuentran alojadas de manera exclusiva en el nuevo <strong>Espacio del Evaluador</strong> (disponible en el menú lateral izquierdo). No es necesario realizar una autoevaluación interactiva aquí.
+          </span>
         </div>
       </div>
     `;
-
-    return tableHtml;
   },
 
   attachListeners(semanaId, unidadId, unitIndex, units) {
@@ -211,11 +189,10 @@ const RenderUnidad = {
         if (unit.requiereAccion && unit.tipo !== 'rubrica') {
           this.autoSaveEvidence(unidadId);
         } else if (unit.tipo === 'rubrica') {
-          const btnConfirmRubric = document.getElementById('btn-confirm-rubric');
-          if (btnConfirmRubric) {
-            btnConfirmRubric.click();
-            return;
-          }
+          // Save week completion directly
+          Estado.guardarAutoevaluacion(semanaId, {});
+          Estado.marcarUnidadCompletada(unidadId);
+          alert("¡Felicidades! Ha declarado esta semana de aprendizaje finalizada.");
         }
         Router.navigate(`#/modulo/${App.getModuleIdByWeekId(semanaId)}`);
       });
@@ -259,56 +236,7 @@ const RenderUnidad = {
       });
     }
 
-    // Rubric interactivity
-    const cells = document.querySelectorAll('.rubric-cell');
-    const evaluacion = Estado.datos.progreso.semanas[semanaId]?.autoevaluacion || {};
-
-    cells.forEach(cell => {
-      cell.addEventListener('click', function() {
-        const row = this.closest('tr');
-        const criterioId = row.dataset.criterioId;
-        const nivel = Number(this.dataset.nivel);
-
-        // Remove active selection in row
-        row.querySelectorAll('.rubric-cell').forEach(c => c.classList.remove('selected-level'));
-        
-        // Select this cell
-        this.classList.add('selected-level');
-
-        // Store level locally
-        evaluacion[criterioId] = nivel;
-      });
-    });
-
-    const btnConfirmRubric = document.getElementById('btn-confirm-rubric');
-    if (btnConfirmRubric) {
-      btnConfirmRubric.addEventListener('click', () => {
-        const criterios = App.rubrica ? App.rubrica.criterios : [];
-        let allCompleted = true;
-
-        criterios.forEach(c => {
-          if (!evaluacion[c.id]) {
-            allCompleted = false;
-          }
-        });
-
-        if (!allCompleted) {
-          alert("Por favor, seleccione un nivel de evaluación para cada uno de los 4 criterios de la rúbrica.");
-          return;
-        }
-
-        // Save week completion
-        Estado.guardarAutoevaluacion(semanaId, evaluacion);
-        
-        // Mark unit completed
-        Estado.marcarUnidadCompletada(unidadId);
-
-        alert("¡Felicidades! Ha completado la rúbrica y declarado esta semana de aprendizaje finalizada.");
-        
-        // Redirect back to module view
-        Router.navigate(`#/modulo/${App.getModuleIdByWeekId(semanaId)}`);
-      });
-    }
+    // Rubric interactivity is not used since rubrics have been moved to Espacio del Evaluador.
   },
 
   autoSaveEvidence(unidadId) {

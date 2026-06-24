@@ -133,6 +133,9 @@ const App = {
       case 'ruta':
         RenderRuta.render(mainContainer);
         break;
+      case 'evaluador':
+        RenderEvaluador.render(mainContainer);
+        break;
       default:
         // Page not found
         mainContainer.innerHTML = `

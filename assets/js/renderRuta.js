@@ -5,118 +5,139 @@ const RenderRuta = {
       <section class="ruta-view">
         <a href="#/inicio" class="btn btn-secondary" style="margin-bottom: 20px;"><i class="fas fa-arrow-left"></i> Volver al Inicio</a>
         
-        <section class="learning-path " style="padding: 4rem 2rem; background-color: #f4f6f9;">
-        <div class="section-header">
-            <h3>🗺️ Ruta de Aprendizaje: Caja de Herramientas de IA</h3>
-            <p>La formación se divide en tres etapas incrementales, cada una compuesta por 4 semanas de trabajo bajo el
-                modelo <strong>70% práctico y 30% teórico</strong>.</p>
-        </div>
+        <section class="learning-path" style="padding: 3rem 1.5rem; background-color: #f4f6f9; border-radius: var(--radius-lg);">
+          <div class="section-header" style="text-align: center; margin-bottom: 2.5rem;">
+              <h3 style="color: var(--ucr-dark); font-size: 1.8rem; font-family: 'Montserrat', sans-serif; border: none; padding: 0; margin-bottom: 10px;">🗺️ Ruta de Aprendizaje: Caja de Herramientas de IA</h3>
+              <p style="color: var(--text-light); max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                  La formación se divide en cuatro etapas incrementales, cada una compuesta por 4 semanas de trabajo bajo el
+                  modelo <strong>70% práctico y 30% teórico</strong>.
+              </p>
+          </div>
 
-        <div class="learning-path-container"
-            style="max-width: 1100px; margin: 0 auto; padding: 0 1rem; display: flex; flex-direction: column; align-items: center;">
+          <div class="learning-path-container" style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
 
             <style>
                 :root {
-                    --infog-blue-light: #e3f2fd;
-                    --infog-blue-main: #5eb5e0;
                     --infog-green-light: #e8f5e9;
-                    --infog-green-main: #8cc63f;
+                    --infog-green-main: #1e8449;
+                    --infog-blue-light: #e3f2fd;
+                    --infog-blue-main: #005da4;
+                    --infog-celeste-light: #e0f7fa;
+                    --infog-celeste-main: #4daedb;
                     --infog-orange-light: #fff3e0;
-                    --infog-orange-main: #fbb03b;
+                    --infog-orange-main: #f39c12;
                 }
 
                 .infog-container {
-                    display: flex;
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
                     gap: 20px;
                     width: 100%;
-                    justify-content: center;
-                    flex-wrap: wrap;
                     margin-bottom: 3rem;
                 }
 
                 .infog-module {
-                    flex: 1;
-                    min-width: 250px;
-                    border-radius: 10px;
+                    border-radius: var(--radius-md);
                     overflow: hidden;
                     display: flex;
                     flex-direction: column;
-                    gap: 10px;
+                    gap: 12px;
                 }
 
                 .infog-module-header {
                     padding: 15px;
                     text-align: center;
                     font-weight: bold;
-                    font-size: 1.1rem;
-                    border-radius: 8px;
+                    font-size: 1rem;
+                    border-radius: var(--radius-sm);
                     margin-bottom: 5px;
+                    font-family: 'Montserrat', sans-serif;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    box-shadow: var(--shadow-sm);
                 }
 
                 .infog-mod-1 .infog-module-header {
-                    background-color: var(--infog-blue-main);
-                    color: white;
-                }
-
-                .infog-mod-2 .infog-module-header {
                     background-color: var(--infog-green-main);
                     color: white;
                 }
 
+                .infog-mod-2 .infog-module-header {
+                    background-color: var(--infog-blue-main);
+                    color: white;
+                }
+
                 .infog-mod-3 .infog-module-header {
+                    background-color: var(--infog-celeste-main);
+                    color: white;
+                }
+
+                .infog-mod-4 .infog-module-header {
                     background-color: var(--infog-orange-main);
                     color: white;
                 }
 
                 .infog-card {
                     background-color: white;
-                    border: 1px solid #ddd;
-                    border-radius: 10px;
+                    border: 1px solid var(--border-color);
+                    border-radius: var(--radius-md);
                     padding: 12px 15px;
                     display: flex;
                     align-items: center;
-                    gap: 15px;
-                    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-                    min-height: 70px;
+                    gap: 12px;
+                    box-shadow: var(--shadow-sm);
+                    min-height: 75px;
+                    transition: var(--transition);
+                }
+                .infog-card:hover {
+                    transform: translateY(-2px);
+                    box-shadow: var(--shadow-md);
                 }
 
                 .infog-mod-1 .infog-card {
-                    background-color: var(--infog-blue-light);
-                    border-color: #bbdefb;
-                }
-
-                .infog-mod-2 .infog-card {
                     background-color: var(--infog-green-light);
                     border-color: #c8e6c9;
                 }
 
+                .infog-mod-2 .infog-card {
+                    background-color: var(--infog-blue-light);
+                    border-color: #bbdefb;
+                }
+
                 .infog-mod-3 .infog-card {
+                    background-color: var(--infog-celeste-light);
+                    border-color: #b2ebf2;
+                }
+
+                .infog-mod-4 .infog-card {
                     background-color: var(--infog-orange-light);
                     border-color: #ffe0b2;
                 }
 
                 .infog-icon-circle {
-                    width: 40px;
-                    height: 40px;
+                    width: 36px;
+                    height: 36px;
                     border-radius: 50%;
                     background: white;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     flex-shrink: 0;
-                    border: 2px solid rgba(0, 0, 0, 0.1);
-                    font-size: 1.2rem;
+                    border: 1px solid rgba(0, 0, 0, 0.08);
+                    font-size: 1.1rem;
                 }
 
                 .infog-card-content {
-                    font-size: 0.9rem;
+                    font-size: 0.85rem;
                     line-height: 1.3;
                     text-align: left;
+                    color: var(--ucr-dark);
                 }
 
                 .infog-card-content strong {
                     display: block;
-                    margin-bottom: 3px;
+                    margin-bottom: 2px;
+                    font-size: 0.88rem;
                 }
 
                 /* Sección Inferior - Ciclo RHEC */
@@ -129,9 +150,10 @@ const RenderRuta = {
 
                 .rhec-title {
                     font-weight: bold;
-                    font-size: 1.2rem;
+                    font-size: 1.25rem;
                     margin-bottom: 20px;
                     color: var(--ucr-blue);
+                    font-family: 'Montserrat', sans-serif;
                 }
 
                 .rhec-container {
@@ -210,119 +232,155 @@ const RenderRuta = {
                     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
                 }
 
-                @media (max-width: 768px) {
+                @media (max-width: 992px) {
                     .infog-container {
-                        flex-direction: column;
-                        align-items: center;
+                        grid-template-columns: repeat(2, 1fr);
                     }
+                }
 
-                    .infog-module {
-                        width: 100%;
+                @media (max-width: 600px) {
+                    .infog-container {
+                        grid-template-columns: 1fr;
                     }
                 }
             </style>
 
             <div class="infog-container">
+                <!-- MÓDULO 1 -->
                 <div class="infog-module infog-mod-1">
-                    <div class="infog-module-header">Módulo I: Diagnóstico con IA</div>
+                    <div class="infog-module-header">Módulo 1: Validar antes de invertir</div>
                     <div class="infog-card">
-                        <div class="infog-icon-circle">⚙️</div>
+                        <div class="infog-icon-circle">📈</div>
                         <div class="infog-card-content">
-                            <strong>Semana 1: Primer contacto</strong>
-                            Configuración de LLMs y seguridad.
+                            <strong>Semana 1: Tendencias</strong>
+                            Google Trends e interés de mercado.
                         </div>
                     </div>
                     <div class="infog-card">
-                        <div class="infog-icon-circle">💬</div>
+                        <div class="infog-icon-circle">👤</div>
                         <div class="infog-card-content">
-                            <strong>Semana 2: Prompting</strong>
-                            El arte de preguntar.
-                        </div>
-                    </div>
-                    <div class="infog-card">
-                        <div class="infog-icon-circle">🔍</div>
-                        <div class="infog-card-content">
-                            <strong>Semana 3: Diagnóstico</strong>
-                            FODA dinámico y perfil.
+                            <strong>Semana 2: Cliente ideal</strong>
+                            Ficha de Buyer Persona y empatía.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">📋</div>
                         <div class="infog-card-content">
-                            <strong>Semana 4: Plan de Acción</strong>
-                            De los datos a la estrategia real.
+                            <strong>Semana 3: Encuesta</strong>
+                            Diseño y privacidad de validación.
+                        </div>
+                    </div>
+                    <div class="infog-card">
+                        <div class="infog-icon-circle">🗺️</div>
+                        <div class="infog-card-content">
+                            <strong>Semana 4: Modelo de Negocio</strong>
+                            Business Model Canvas con IA.
                         </div>
                     </div>
                 </div>
 
+                <!-- MÓDULO 2 -->
                 <div class="infog-module infog-mod-2">
-                    <div class="infog-module-header">Módulo II: Automatización</div>
+                    <div class="infog-module-header">Módulo 2: Radiografía con IA</div>
+                    <div class="infog-card">
+                        <div class="infog-icon-circle">⚙️</div>
+                        <div class="infog-card-content">
+                            <strong>Semana 5: Primer contacto</strong>
+                            Seguridad de LLMs y control de datos.
+                        </div>
+                    </div>
+                    <div class="infog-card">
+                        <div class="infog-icon-circle">💬</div>
+                        <div class="infog-card-content">
+                            <strong>Semana 6: Prompting</strong>
+                            Ingeniería de prompts (CIFRCE).
+                        </div>
+                    </div>
+                    <div class="infog-card">
+                        <div class="infog-icon-circle">🔍</div>
+                        <div class="infog-card-content">
+                            <strong>Semana 7: Diagnóstico</strong>
+                            FODA dinámico y hechos vs supuestos.
+                        </div>
+                    </div>
+                    <div class="infog-card">
+                        <div class="infog-icon-circle">📋</div>
+                        <div class="infog-card-content">
+                            <strong>Semana 8: Plan de Acción</strong>
+                            Priorización con Matriz IVU.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MÓDULO 3 -->
+                <div class="infog-module infog-mod-3">
+                    <div class="infog-module-header">Módulo 3: Automatización</div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">🔀</div>
                         <div class="infog-card-content">
-                            <strong>Semana 5: No-Code</strong>
-                            Su primer flujo automático.
+                            <strong>Semana 9: No-Code</strong>
+                            Primer flujo automático en Make.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">🤖</div>
                         <div class="infog-card-content">
-                            <strong>Semana 6: Chatbots</strong>
-                            Automatización de atención.
+                            <strong>Semana 10: Chatbots</strong>
+                            Atención al cliente y árboles de decisión.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">🗄️</div>
                         <div class="infog-card-content">
-                            <strong>Semana 7: Sistematización</strong>
-                            CRM básico y bases de datos.
+                            <strong>Semana 11: Sistematización</strong>
+                            CRM básico y bases de clientes.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">💰</div>
                         <div class="infog-card-content">
-                            <strong>Semana 8: Integración Final</strong>
-                            Cálculo del ROI.
+                            <strong>Semana 12: ROI e Integración</strong>
+                            Métricas de retorno de automatización.
                         </div>
                     </div>
                 </div>
 
-                <div class="infog-module infog-mod-3">
-                    <div class="infog-module-header">Módulo III: Comercialización</div>
+                <!-- MÓDULO 4 -->
+                <div class="infog-module infog-mod-4">
+                    <div class="infog-module-header">Módulo 4: Comercialización</div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">🎨</div>
                         <div class="infog-card-content">
-                            <strong>Semana 9: Identidad Visual</strong>
-                            Diseño asistido por IA.
+                            <strong>Semana 13: Identidad Visual</strong>
+                            Kit de marca y consistencia en Canva.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">🎬</div>
                         <div class="infog-card-content">
-                            <strong>Semana 10: Producción</strong>
-                            Video, locución y avatares.
+                            <strong>Semana 14: Producción</strong>
+                            Video y audio con CapCut y AIDA.
                         </div>
                     </div>
                     <div class="infog-card">
-                        <div class="infog-icon-circle">💡</div>
+                        <div class="infog-icon-circle">📊</div>
                         <div class="infog-card-content">
-                            <strong>Semana 11: Prefactibilidad</strong>
-                            Validación de ideas.
+                            <strong>Semana 15: Prefactibilidad</strong>
+                            Análisis financiero y viabilidad.
                         </div>
                     </div>
                     <div class="infog-card">
                         <div class="infog-icon-circle">📣</div>
                         <div class="infog-card-content">
-                            <strong>Semana 12: Campaña</strong>
-                            Lanzamiento final (AIDA).
+                            <strong>Semana 16: Campaña</strong>
+                            Lanzamiento comercial AIDA.
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="rhec-section">
-                <div class="rhec-title"><i class="fas fa-sync-alt" style="margin-right: 0.5rem;"></i> El Ciclo Semanal
-                    (Metodología RHEC)</div>
+                <div class="rhec-title"><i class="fas fa-sync-alt" style="margin-right: 0.5rem;"></i> El Ciclo Semanal (Metodología RHEC)</div>
                 <div class="rhec-container">
                     <div class="rhec-step step-reto">
                         <strong>1. RETO (5%)</strong>
@@ -341,224 +399,124 @@ const RenderRuta = {
                         <span>Teoría aplicada</span>
                     </div>
                     <div class="rhec-center">
-                        <span style="font-size: 1.5rem;"><i class="fas fa-sync-alt fa-spin"
-                                style="color: var(--ucr-blue);"></i></span>
+                        <span style="font-size: 1.5rem;"><i class="fas fa-sync-alt fa-spin" style="color: var(--ucr-blue);"></i></span>
                     </div>
                 </div>
             </div>
 
-            <details class="interactive-path-summary"
-                style="background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; width: 100%; max-width: 800px;">
-                <summary class="btn-hero"
-                    style="display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem; margin: 0 auto 2rem auto; width: fit-content; cursor: pointer; list-style: none;">
+            <details class="interactive-path-summary" style="background: white; border-radius: 10px; box-shadow: var(--shadow-sm); overflow: hidden; width: 100%; max-width: 900px; border: 1px solid var(--border-color);">
+                <summary class="btn btn-secondary" style="display: inline-flex; justify-content: center; align-items: center; gap: 0.5rem; margin: 1.5rem auto; width: fit-content; cursor: pointer; list-style: none; padding: 10px 20px;">
                     <i class="fas fa-plus-circle"></i> Ver detalle de los módulos y metodología
                 </summary>
 
-                <div class="path-details-content" style="padding: 2rem; text-align: left;">
+                <div class="path-details-content" style="padding: 2rem; text-align: left; background-color: white;">
+                    <!-- MÓDULO 1 -->
                     <div class="path-module" style="margin-bottom: 2rem;">
-                        <h4
-                            style="color: var(--ucr-blue); border-bottom: 2px solid var(--accent-yellow); padding-bottom: 0.5rem; margin-bottom: 1rem;">
-                            Módulo I: Diagnóstico con IA</h4>
-                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco:
-                                Análisis estratégico y toma de decisiones.</em></p>
+                        <h4 style="color: var(--infog-green-main); border-bottom: 2px solid var(--infog-green-light); padding-bottom: 0.5rem; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">
+                            Módulo 1: Validar antes de invertir</h4>
+                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco: Validación y prefactibilidad del modelo de negocio antes de gastar recursos.</em></p>
                         <ul class="path-weeks" style="list-style-type: none; padding-left: 0;">
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 1:</strong> Primer contacto, configuración de LLMs (ChatGPT, Claude,
-                                Gemini) y seguridad digital.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-green-main);"></i>
+                                <strong>Semana 1:</strong> Validación de idea y análisis de interés inicial del mercado con Google Trends y Exploding Topics.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 2:</strong> Ingeniería de Prompts: El arte de preguntar con el modelo
-                                <strong>CIFRCE</strong>.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-green-main);"></i>
+                                <strong>Semana 2:</strong> Definición estructurada del Buyer Persona y Mapa de Empatía, contrastando supuestos con dolores reales.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 3:</strong> Diagnóstico de Negocio: FODA dinámico, finanzas básicas y
-                                perfil de cliente.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-green-main);"></i>
+                                <strong>Semana 3:</strong> Diseño y análisis de encuestas cuantitativas de validación primaria, resguardando la privacidad de datos.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 4:</strong> Síntesis y Plan de Acción: De los datos a la estrategia real.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-green-main);"></i>
+                                <strong>Semana 4:</strong> Elaboración del Business Model Canvas inicial para documentar la estructura de la propuesta y costes.
                             </li>
                         </ul>
-                        <p style="font-size: 0.88rem; color: #888888; font-style: italic; margin-top: 0.8rem; padding-left: 0.2rem; line-height: 1.4;">
-                            ✋ <strong>Criterio HITL:</strong> cada herramienta configurada y cada plan generado se revisa con tu propio criterio empresarial antes de implementar. La IA sugiere, vos decidís.
-                        </p>
                     </div>
 
+                    <!-- MÓDULO 2 -->
                     <div class="path-module" style="margin-bottom: 2rem;">
-                        <h4
-                            style="color: var(--ucr-blue); border-bottom: 2px solid var(--accent-yellow); padding-bottom: 0.5rem; margin-bottom: 1rem;">
-                            Módulo II: Automatización de Procesos</h4>
-                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco:
-                                Eficiencia operativa y ahorro de tiempo.</em></p>
+                        <h4 style="color: var(--infog-blue-main); border-bottom: 2px solid var(--infog-blue-light); padding-bottom: 0.5rem; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">
+                            Módulo 2: Radiografía del negocio con IA</h4>
+                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco: Diagnóstico interno, prompting seguro y plan estratégico de negocio.</em></p>
                         <ul class="path-weeks" style="list-style-type: none; padding-left: 0;">
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 5:</strong> Introducción al No-Code: Su primer flujo automático en
-                                <strong>Make</strong>.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-blue-main);"></i>
+                                <strong>Semana 5:</strong> Configuración inicial de herramientas (ChatGPT, Gemini) con políticas de privacidad estrictas.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 6:</strong> Chatbots y Mensajería: Automatización de la atención al
-                                cliente.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-blue-main);"></i>
+                                <strong>Semana 6:</strong> Redacción de prompts de negocio efectivos usando la metodología estructurada <strong>CIFRCE</strong>.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 7:</strong> Sistematización: Creación de un CRM básico y gestión de bases
-                                de datos.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-blue-main);"></i>
+                                <strong>Semana 7:</strong> Elaboración de un FODA dinámico guiado por IA, distinguiendo hechos de supuestos comerciales.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 8:</strong> Integración Final: Cálculo del ROI de la automatización.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-blue-main);"></i>
+                                <strong>Semana 8:</strong> Síntesis y plan estratégico priorizado en base a una matriz de Impacto, Viabilidad y Urgencia (IVU).
                             </li>
                         </ul>
-                        <p style="font-size: 0.88rem; color: #888888; font-style: italic; margin-top: 0.8rem; padding-left: 0.2rem; line-height: 1.4;">
-                            ✋ <strong>Criterio HITL:</strong> la automatización se activa únicamente para procesos que ya comprendés y controlás. No se automatiza lo que aún no se domina.
-                        </p>
                     </div>
 
-                    <div class="path-module" style="margin-bottom: 2.5rem;">
-                        <h4
-                            style="color: var(--ucr-blue); border-bottom: 2px solid var(--accent-yellow); padding-bottom: 0.5rem; margin-bottom: 1rem;">
-                            Módulo III: Contenido y Comercialización</h4>
-                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco:
-                                Visibilidad, ventas y marca digital.</em></p>
+                    <!-- MÓDULO 3 -->
+                    <div class="path-module" style="margin-bottom: 2rem;">
+                        <h4 style="color: var(--infog-celeste-main); border-bottom: 2px solid var(--infog-celeste-light); padding-bottom: 0.5rem; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">
+                            Módulo 3: Ordenar y automatizar procesos</h4>
+                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco: Eficiencia operativa, chatbots, CRM y cálculo de retorno de automatización.</em></p>
                         <ul class="path-weeks" style="list-style-type: none; padding-left: 0;">
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 9:</strong> Identidad Visual: Diseño asistido por IA con
-                                <strong>Canva</strong>.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-celeste-main);"></i>
+                                <strong>Semana 9:</strong> Introducción al no-code y configuración de un flujo automático interconectado en Make.com.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 10:</strong> Producción Audiovisual: Video, locución y avatares (CapCut,
-                                Eleven Labs).
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-celeste-main);"></i>
+                                <strong>Semana 10:</strong> Creación de chatbots de atención inicial con árboles de decisión y derivación empática a humanos.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 11:</strong> Prefactibilidad: Uso de IA para validar nuevas ideas de
-                                inversión.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-celeste-main);"></i>
+                                <strong>Semana 11:</strong> Sistematización y orden de contactos mediante la creación de un CRM básico en Google Sheets clasificado por IA.
                             </li>
-                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
-                                <i class="fas fa-check-circle"
-                                    style="position: absolute; left: 0; top: 3px; color: var(--accent-yellow);"></i>
-                                <strong>Semana 12:</strong> Campaña Integral: Lanzamiento final utilizando el framework
-                                AIDA.
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-celeste-main);"></i>
+                                <strong>Semana 12:</strong> Cálculo y métricas del ROI (Retorno de Inversión) en horas de tiempo ahorradas por automatizaciones.
                             </li>
                         </ul>
-                        <p style="font-size: 0.88rem; color: #888888; font-style: italic; margin-top: 0.8rem; padding-left: 0.2rem; line-height: 1.4;">
-                            ✋ <strong>Criterio HITL:</strong> el contenido generado con IA sintética —imágenes, voz, avatar— requiere declaración explícita. Tu marca se construye sobre la confianza, no solo sobre la velocidad de producción.
-                        </p>
                     </div>
 
-                    <hr style="border: 0; height: 1px; background: #eee; margin: 2rem 0;">
-
-                    <div class="path-methodology"
-                        style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--ucr-blue);">
-                        <h4 style="color: var(--ucr-blue); margin-bottom: 1rem;"><i class="fas fa-sync-alt"
-                                style="margin-right: 0.5rem;"></i> El Ciclo Semanal (Metodología RHEC)</h4>
-                        <p style="margin-bottom: 1.5rem; font-size: 0.95rem;">Cada una de las 12 semanas anteriores
-                            sigue un motor de aprendizaje de 4 pasos para asegurar que el conocimiento se aplique de
-                            inmediato:</p>
-
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-                            <div
-                                style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                                <h5 style="color: #333; margin-bottom: 0.5rem;"><span
-                                        style="color: var(--accent-yellow); font-size: 1.2rem; font-weight: bold; margin-right: 0.3rem;">1.</span>
-                                    RETO</h5>
-                                <p style="font-size: 0.85rem; color: #666; margin: 0;">Un desafío concreto vinculado a
-                                    su negocio real.</p>
-                            </div>
-                            <div
-                                style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                                <h5 style="color: #333; margin-bottom: 0.5rem;"><span
-                                        style="color: var(--accent-yellow); font-size: 1.2rem; font-weight: bold; margin-right: 0.3rem;">2.</span>
-                                    HACER</h5>
-                                <p style="font-size: 0.85rem; color: #666; margin: 0;">El núcleo del aprendizaje.
-                                    Video-tutoriales y ejercicios.</p>
-                            </div>
-                            <div
-                                style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                                <h5 style="color: #333; margin-bottom: 0.5rem;"><span
-                                        style="color: var(--accent-yellow); font-size: 1.2rem; font-weight: bold; margin-right: 0.3rem;">3.</span>
-                                    ENTENDER</h5>
-                                <p style="font-size: 0.85rem; color: #666; margin: 0;">Microvídeos teóricos de la
-                                    ciencia detrás de la herramienta.</p>
-                            </div>
-                            <div
-                                style="background: white; padding: 1rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                                <h5 style="color: #333; margin-bottom: 0.5rem;"><span
-                                        style="color: var(--accent-yellow); font-size: 1.2rem; font-weight: bold; margin-right: 0.3rem;">4.</span>
-                                    COMPARTIR</h5>
-                                <p style="font-size: 0.85rem; color: #666; margin: 0;">Reflexión colectiva y
-                                    retroalimentación con empresarios.</p>
-                            </div>
-                        </div>
-
-                        <details class="academico-accordion">
-                            <summary><i class="fas fa-graduation-cap"></i> Ver fundamento académico del Ciclo RHEC</summary>
-                            <div class="academico-content">
-                                <table class="academic-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Fase RHEC</th>
-                                            <th>Kolb (1984)</th>
-                                            <th>Taxonomía de Bloom (revisada)</th>
-                                            <th>Kapur (2016)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>RETO</strong></td>
-                                            <td>Experiencia concreta (activación de esquemas previos)</td>
-                                            <td>Recordar / Comprender</td>
-                                            <td>Generación — activar conocimientos previos y detectar vacíos</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>HACER</strong></td>
-                                            <td>Experimentación activa</td>
-                                            <td>Aplicar / Analizar</td>
-                                            <td>Exploración — intento guiado de solución antes de instrucción completa</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>ENTENDER</strong></td>
-                                            <td>Conceptualización abstracta</td>
-                                            <td>Analizar / Evaluar</td>
-                                            <td>Consolidación — instrucción que organiza estructuras generadas en el HACER</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>COMPARTIR</strong></td>
-                                            <td>Observación reflexiva</td>
-                                            <td>Evaluar / Crear</td>
-                                            <td>Transferencia — aplicación del conocimiento a nuevos contextos</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                                <p style="font-size: 0.9rem; color: #555; line-height: 1.5; font-style: italic; margin-top: 10px;">
-                                    El ciclo RHEC reordena deliberadamente las fases de Kolb: coloca la experimentación activa (HACER) antes de la conceptualización abstracta (ENTENDER). Esta reordenación se sustenta en la evidencia de Kapur (2016): el intento práctico previo a la instrucción genera estructuras cognitivas más profundas y transferibles.
-                                </p>
-                            </div>
-                        </details>
+                    <!-- MÓDULO 4 -->
+                    <div class="path-module" style="margin-bottom: 1.5rem;">
+                        <h4 style="color: var(--infog-orange-main); border-bottom: 2px solid var(--infog-orange-light); padding-bottom: 0.5rem; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;">
+                            Módulo 4: Comunicar, vender y decidir con datos</h4>
+                        <p class="path-focus" style="font-size: 0.95rem; color: #555; margin-bottom: 1rem;"><em>Foco: Creación de contenido visual y de video, prefactibilidad financiera y campaña publicitaria.</em></p>
+                        <ul class="path-weeks" style="list-style-type: none; padding-left: 0;">
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-orange-main);"></i>
+                                <strong>Semana 13:</strong> Identidad visual consistente y set de plantillas publicitarias para redes utilizando Canva.
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-orange-main);"></i>
+                                <strong>Semana 14:</strong> Producción y edición de video comercial con guion AIDA y locución de voz sintética en CapCut.
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-orange-main);"></i>
+                                <strong>Semana 15:</strong> Modelado y análisis de viabilidad financiera (punto de equilibrio y coste) con apoyo crítico de la IA.
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle" style="position: absolute; left: 0; top: 3px; color: var(--infog-orange-main);"></i>
+                                <strong>Semana 16:</strong> Integración y estructuración de la campaña de lanzamiento final con base en la técnica de marketing AIDA.
+                            </li>
+                        </ul>
                     </div>
+
+                    <p style="font-size: 0.85rem; color: #888888; font-style: italic; margin-top: 1.5rem; line-height: 1.4;">
+                        ✋ <strong>Criterio Human-in-the-Loop (HITL):</strong> toda sugerencia o contenido generado por la IA en cualquiera de las 16 semanas debe pasar obligatoriamente por el filtro de su criterio y contexto empresarial antes de ser aplicado en su negocio.
+                    </p>
                 </div>
             </details>
-        </div>
-    </section>
+          </div>
+        </section>
       </section>
     `;
     container.innerHTML = html;

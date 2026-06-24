@@ -95,6 +95,38 @@ const RenderModulo = {
       });
     }
 
+    // Check if all weeks are completed to show next module button
+    const allWeeksCompleted = weeks.length > 0 && weeks.every(w => App.getWeekProgress(w.id) === 100);
+    if (allWeeksCompleted) {
+      // Find next module
+      const currentIdx = App.modulos.findIndex(m => m.id === moduloId);
+      const nextMod = App.modulos[currentIdx + 1];
+      if (nextMod) {
+        html += `
+          <div style="margin-top: 30px; padding: 25px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); text-align: center; box-shadow: var(--shadow-sm);">
+            <p style="color: #166534; font-weight: 600; margin-bottom: 15px; font-size: 1.05rem;">
+              <i class="fas fa-check-circle" style="font-size: 1.2rem; margin-right: 5px;"></i> ¡Felicidades! Ha completado todas las semanas de este módulo.
+            </p>
+            <a href="#/modulo/${nextMod.id}" class="btn btn-primary" style="background-color: var(--accent-green); border: none; padding: 10px 20px; font-weight: 600;">
+              Avanzar al Siguiente Módulo: ${nextMod.nombre} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        `;
+      } else {
+        // Last module completed
+        html += `
+          <div style="margin-top: 30px; padding: 25px; background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); text-align: center; box-shadow: var(--shadow-sm);">
+            <p style="color: #166534; font-weight: 600; margin-bottom: 15px; font-size: 1.05rem;">
+              <i class="fas fa-medal" style="font-size: 1.2rem; margin-right: 5px;"></i> ¡Felicidades! Ha completado todas las semanas y módulos del programa.
+            </p>
+            <a href="#/credenciales" class="btn btn-primary" style="background-color: var(--accent-green); border: none; padding: 10px 20px; font-weight: 600;">
+              Ver mis Credenciales <i class="fas fa-medal"></i>
+            </a>
+          </div>
+        `;
+      }
+    }
+
     html += `
         </div>
       </section>

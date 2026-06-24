@@ -6,6 +6,9 @@ const RenderBiblioteca = {
     
     let html = `
       <section class="biblioteca-view">
+        <!-- Back Button -->
+        <a href="#/inicio" class="btn btn-secondary" style="margin-bottom: 20px;"><i class="fas fa-arrow-left"></i> Regresar al Inicio</a>
+
         <h2 style="border: none; padding: 0; margin-bottom: 20px;">Biblioteca de Recursos</h2>
 
         <!-- Filters Block -->
