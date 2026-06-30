@@ -82,5 +82,25 @@
   {
     "termino": "Ley 8968",
     "definicion": "Ley de Protección de la Persona frente al Tratamiento de sus Datos Personales en Costa Rica, orientada a proteger la autodeterminación informativa."
+  },
+  {
+    "termino": "AIDA",
+    "definicion": "Modelo clásico de marketing que describe las 4 etapas por las que pasa un cliente: Atención, Interés, Deseo y Acción. Se usa para estructurar anuncios, correos y embudos de venta."
+  },
+  {
+    "termino": "Brand Kit",
+    "definicion": "Kit de Marca: conjunto de elementos visuales y de comunicación de un negocio (paleta de colores, tipografías, logo y tono de voz) que se definen una vez y se reutilizan para mantener consistencia."
+  },
+  {
+    "termino": "Diseño Mágico",
+    "definicion": "Funcion de Canva (en ingles 'Magic Design') que, a partir de una imagen o una idea, genera automaticamente propuestas de diseno editables para redes sociales y otros formatos."
+  },
+  {
+    "termino": "punto de equilibrio",
+    "definicion": "Nivel de ventas en el que los ingresos igualan a los costos totales: a partir de ahi el negocio empieza a generar ganancia. Se calcula como Costos fijos / (Precio unitario - Costo variable unitario)."
+  },
+  {
+    "termino": "flujo de caja",
+    "definicion": "Proyeccion de las entradas y salidas de dinero de un negocio en un periodo, que permite ver si habra liquidez suficiente mes a mes."
   }
 ]

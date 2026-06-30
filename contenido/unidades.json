@@ -859,10 +859,10 @@
     "orden": 2,
     "tipo": "reto",
     "titulo": "Mi kit visual de marca",
-    "html": "<p>Defina la paleta de colores y tipografía de su negocio y diseñe un set de 5 plantillas para redes sociales aplicando su identidad de marca en Canva.</p>\n<p><strong>Entregable:</strong> Enlace al Brand Kit de Canva + set de 5 plantillas personalizadas listas para publicar.</p>",
+    "html": "<p>Defina la paleta de colores y tipografía de su negocio y diseñe un set de 5 plantillas para redes sociales aplicando su identidad de marca en Canva.</p>\n<p><strong>Entregable:</strong> Enlace al Kit de Marca de Canva (colores, tipografías y tono) + imagen/logo de marca generado con IA + set de 5 plantillas personalizadas.</p>",
     "requiereAccion": true,
     "boton": "Marcar como completado y continuar",
-    "entregable": "Enlace al Brand Kit de Canva + set de 5 plantillas personalizadas listas para publicar.",
+    "entregable": "Enlace al Kit de Marca de Canva (colores, tipografías y tono) + imagen/logo de marca generado con IA + set de 5 plantillas personalizadas.",
     "evidencia": {
       "aceptaUrl": true,
       "aceptaNota": true,
@@ -876,7 +876,7 @@
     "orden": 3,
     "tipo": "hacer",
     "titulo": "Práctica Guiada",
-    "html": "<ol>\n<li>Use ChatGPT con el prompt: <em>\"Sugiere una paleta de colores hexadecimales y tipografías para una [soda/tienda] que quiere transmitir [valores como familiaridad, frescura].\"</em></li>\n<li>Configure estas pautas en el <strong>Brand Hub de Canva</strong>.</li>\n<li>Use la función <strong>Canva Magic Design</strong> subiendo una foto de sus productos. Deje que la IA proponga 5 piezas para redes y edítelas con sus colores y tipografía corporativos.</li>\n</ol>",
+    "html": "<p>Trabajará dentro de <strong>Canva</strong>. Las opciones aparecen en español si su cuenta está configurada en ese idioma; entre paréntesis se indica el nombre en inglés por si su interfaz aún está en inglés.</p>\n<ol>\n<li><strong>Defina su paleta y tipografía con IA.</strong> En ChatGPT (o Gemini) use el prompt: <em>'Sugiere una paleta de 4 colores hexadecimales y 2 tipografías para una [soda/tienda/servicio] que quiere transmitir [familiaridad, frescura]. Indica para qué usar cada color.'</em></li>\n<li><strong>Defina el tono de comunicación.</strong> Pida a la IA: <em>'Define en 3 adjetivos el tono de voz de mi marca y dame 2 ejemplos de cómo saludaría a un cliente en redes sociales.'</em> Anote ese tono: lo usará en las semanas 10 y 12.</li>\n<li><strong>Cargue todo en el Kit de Marca de Canva.</strong> En Canva, menú lateral izquierdo → <strong>'Marca' / 'Kit de marca'</strong> (en inglés: <em>Brand Hub / Brand Kit</em>). Agregue ahí los colores hexadecimales, las tipografías y, si tiene, su logo. Requiere cuenta Canva (la versión gratuita permite 1 kit de marca).</li>\n<li><strong>Genere la imagen/identidad de marca con IA.</strong> Use un generador de imágenes (la función de Canva <strong>'Generar imagen con IA' / Magic Media</strong>, o ChatGPT/Gemini con imágenes) para crear un logo o imagen distintiva. Prompt sugerido: <em>'Logo minimalista para [nombre del negocio], rubro [...], usando los colores [hex]. Estilo limpio, fondo transparente.'</em></li>\n<li><strong>Cree 5 plantillas para redes con Diseño Mágico.</strong> En Canva use <strong>'Diseño Mágico'</strong> (en inglés: <em>Magic Design</em>): suba una foto de su producto, deje que la IA proponga piezas y edítelas aplicando su Kit de Marca (colores, tipografías y tono ya definidos).</li>\n</ol>\n<p><strong>Resultado esperado:</strong> Kit de Marca configurado (colores + tipografías + tono) y 5 plantillas coherentes listas para publicar.</p>",
     "requiereAccion": true,
     "boton": "Guardar evidencia y continuar"
   },
@@ -943,7 +943,7 @@
     "orden": 3,
     "tipo": "hacer",
     "titulo": "Práctica Guiada",
-    "html": "<ol>\n<li>Use un LLM para escribir el guion de 40 segundos del video con base en la estructura AIDA (Atención, Interés, Deseo, Acción).</li>\n<li>Use la voz sintética de <strong>Eleven Labs</strong> para generar el audio de la narración a partir del guion.</li>\n<li>Cargue el audio y las tomas de video en <strong>CapCut</strong>. Use los subtítulos automáticos y sincronice el ritmo del video.</li>\n<li>(Opcional) Integre un avatar virtual con Synthesia o HeyGen si requiere un presentador digital.</li>\n</ol>",
+    "html": "<p>Producirá un video de 30–60 s encadenando 4 herramientas. Haga un paso a la vez y guarde cada salida antes de pasar a la siguiente.</p>\n<ol>\n<li><strong>Guion (LLM — ChatGPT o Gemini).</strong> Pida: <em>'Escribe un guion de locución de 40 segundos para un video promocional de [producto/servicio], estructura AIDA (Atención, Interés, Deseo, Acción), tono [el tono de marca de la semana 9], en español de Costa Rica. Máximo 90 palabras.'</em> Revise y ajuste el texto: usted es el control de calidad final.</li>\n<li><strong>Voz (Eleven Labs).</strong> Entre a elevenlabs.io → 'Text to Speech'. Pegue el guion, elija una voz en español, genere y <strong>descargue el audio MP3</strong>. (La cuenta gratuita rinde para clips cortos.)</li>\n<li><strong>Edición (CapCut).</strong> Abra CapCut (escritorio o móvil) → nuevo proyecto → importe el MP3 y sus tomas de video/fotos. Active <strong>'Subtítulos automáticos' / 'Auto captions'</strong> para transcribir la voz. Ajuste el ritmo cortando los silencios y sincronizando imagen con audio.</li>\n<li><strong>(Opcional) Presentador digital (Synthesia o HeyGen).</strong> Si quiere un avatar que hable el guion, créelo en HeyGen o Synthesia y descárguelo como clip para insertarlo en CapCut. Es opcional: solo si su pieza necesita un presentador a cámara.</li>\n<li><strong>Exporte y declare el uso de IA.</strong> Exporte en 1080p. Si usó voz sintética o avatar, agregue una línea de transparencia en los créditos (ver Conceptos Clave de esta semana).</li>\n</ol>\n<p><strong>Resultado esperado:</strong> archivo o enlace de un video publicable, con subtítulos y narración sincronizados.</p>",
     "requiereAccion": true,
     "boton": "Guardar evidencia y continuar"
   },
@@ -988,9 +988,19 @@
     "boton": "Comenzar"
   },
   {
-    "id": "m3-s11-u02",
+    "id": "m3-s11-u04",
     "semanaId": "m3-s11",
     "orden": 2,
+    "tipo": "entender",
+    "titulo": "Conceptos Clave",
+    "html": "<p><strong>Prefactibilidad: el filtro que salva capital</strong></p>\n<p>Un estudio de prefactibilidad responde una sola pregunta antes de invertir: ¿tiene sentido seguir adelante con esta idea? Para responderla, se analizan tres dimensiones independientes:</p>\n<ol style=\"margin-left: 20px; margin-top: 5px;\">\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad técnica:</strong> ¿puede producir este producto o servicio con la infraestructura, herramientas y conocimiento que ya tiene o puede adquirir razonablemente? Si necesita equipos que cuestan el doble de su capital disponible, la idea no es técnicamente viable hoy.</li>\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad comercial:</strong> ¿existe demanda real y suficiente para este producto al precio que necesita cobrar para que sea rentable? No basta con que la idea sea buena; necesita clientes dispuestos a pagar el precio correcto en el mercado que puede atender.</li>\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad económica:</strong> ¿los ingresos proyectados superan los costos en un plazo razonable? Esto es lo que el flujo de caja a 6 meses permite ver. Si el punto de equilibrio se alcanza en el mes 18, la idea puede ser buena pero requiere una estrategia de financiamiento que aún no existe.</li>\n</ol>\n<p>La IA puede acelerar el análisis de las tres dimensiones si usted le provee los datos de su negocio. El juicio final —ir o no ir— siempre es suyo: ese es el principio Human-in-the-Loop aplicado a las finanzas.</p>",
+    "requiereAccion": false,
+    "boton": "Siguiente"
+  },
+  {
+    "id": "m3-s11-u02",
+    "semanaId": "m3-s11",
+    "orden": 3,
     "tipo": "reto",
     "titulo": "Vale la pena invertir?",
     "html": "<p>Analice la viabilidad de un nuevo producto, servicio o canal comercial para su negocio mediante simulación de costos y proyección financiera con IA.</p>\n<p><strong>Entregable:</strong> Documento de Prefactibilidad de 2-3 páginas con cálculo de retorno, punto de equilibrio y decisión justificada de ir/no-ir.</p>",
@@ -1007,22 +1017,12 @@
   {
     "id": "m3-s11-u03",
     "semanaId": "m3-s11",
-    "orden": 3,
+    "orden": 4,
     "tipo": "hacer",
     "titulo": "Práctica Guiada",
-    "html": "<ol>\n<li>Use Gemini para investigar estimaciones de mercado de su nuevo sector y recopile los precios cobrados por la competencia.</li>\n<li>Proporcione los datos a un LLM y pida: <em>\"Proyecta un flujo de caja simple a 6 meses para este nuevo producto, detallando por separado los supuestos utilizados, los riesgos de error, los criterios de decisión clave y los datos faltantes en una tabla final revisable.\"</em></li>\n<li>Calcule el punto de equilibrio y evalúe la conveniencia del canal (redes vs web propia).</li>\n</ol>",
+    "html": "<p>Herramientas sugeridas: <strong>Gemini</strong> (búsqueda con datos actualizados), un <strong>LLM</strong> de su preferencia (ChatGPT/Claude/Gemini) para la proyección, y una hoja de cálculo (Google Sheets/Excel). Para mejores resultados, redacte sus prompts con el <strong>Modelo CIFRCE</strong> (Contexto, Instrucción, Formato, Rol, Criterios, Ejemplos).</p>\n<ol>\n<li><strong>Investigue el mercado (Gemini).</strong> Pida estimaciones de tamaño de mercado de su nuevo sector y recopile los precios de la competencia. Anote las fuentes.</li>\n<li><strong>Proyecte el flujo de caja (LLM).</strong> Provea sus datos y pida: <em>'Proyecta un flujo de caja simple a 6 meses para este nuevo producto. Presenta en una tabla revisable: (a) supuestos usados, (b) riesgos de error de cada supuesto, (c) criterios de decisión clave y (d) datos que faltan para afinar la proyección.'</em></li>\n<li><strong>Calcule el punto de equilibrio y elija el canal.</strong> El punto de equilibrio es el número de unidades (o el monto de ventas) donde los ingresos igualan a los costos: <em>Punto de equilibrio = Costos fijos ÷ (Precio de venta unitario − Costo variable unitario)</em>. Pida al LLM que lo calcule con sus cifras y que le diga en qué mes lo alcanzaría según el flujo del paso 2. Luego compare canales (redes sociales vs. web propia) considerando costo de adquisición y alcance, y justifique cuál conviene.</li>\n</ol>\n<p><strong>Resultado esperado:</strong> insumos listos para redactar el Documento de Prefactibilidad de 2–3 páginas con decisión ir / no-ir.</p>",
     "requiereAccion": true,
     "boton": "Guardar evidencia y continuar"
-  },
-  {
-    "id": "m3-s11-u04",
-    "semanaId": "m3-s11",
-    "orden": 4,
-    "tipo": "entender",
-    "titulo": "Conceptos Clave",
-    "html": "<p><strong>Prefactibilidad: el filtro que salva capital</strong></p>\n<p>Un estudio de prefactibilidad responde una sola pregunta antes de invertir: ¿tiene sentido seguir adelante con esta idea? Para responderla, se analizan tres dimensiones independientes:</p>\n<ol style=\"margin-left: 20px; margin-top: 5px;\">\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad técnica:</strong> ¿puede producir este producto o servicio con la infraestructura, herramientas y conocimiento que ya tiene o puede adquirir razonablemente? Si necesita equipos que cuestan el doble de su capital disponible, la idea no es técnicamente viable hoy.</li>\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad comercial:</strong> ¿existe demanda real y suficiente para este producto al precio que necesita cobrar para que sea rentable? No basta con que la idea sea buena; necesita clientes dispuestos a pagar el precio correcto en el mercado que puede atender.</li>\n<li style=\"margin-bottom: 5px;\"><strong>Viabilidad económica:</strong> ¿los ingresos proyectados superan los costos en un plazo razonable? Esto es lo que el flujo de caja a 6 meses permite ver. Si el punto de equilibrio se alcanza en el mes 18, la idea puede ser buena pero requiere una estrategia de financiamiento que aún no existe.</li>\n</ol>\n<p>La IA puede acelerar el análisis de las tres dimensiones si usted le provee los datos de su negocio. El juicio final —ir o no ir— siempre es suyo: ese es el principio Human-in-the-Loop aplicado a las finanzas.</p>",
-    "requiereAccion": false,
-    "boton": "Siguiente"
   },
   {
     "id": "m3-s11-u05",
@@ -1055,15 +1055,25 @@
     "boton": "Comenzar"
   },
   {
-    "id": "m3-s12-u02",
+    "id": "m3-s12-u04",
     "semanaId": "m3-s12",
     "orden": 2,
+    "tipo": "entender",
+    "titulo": "Conceptos Clave",
+    "html": "<p>El embudo AIDA es el camino psicológico que recorre el cliente. La IA ayuda a redactar y estructurar, pero es la correcta integración de la campaña (mensajería automatizada, visuales consistentes, precio precalculado) lo que asegura la efectividad del embudo comercial.</p>",
+    "requiereAccion": false,
+    "boton": "Siguiente"
+  },
+  {
+    "id": "m3-s12-u02",
+    "semanaId": "m3-s12",
+    "orden": 3,
     "tipo": "reto",
     "titulo": "Mi campaña de lanzamiento completa",
-    "html": "<p>Diseñe y ensamble la campaña completa para su producto combinando el kit de marca, el video editado, el plan de prefactibilidad y una automatización de captación.</p>\n<p><strong>Entregable:</strong> Proyecto final del Módulo III: Plan de campaña AIDA documentado más enlaces a los activos digitales multimedia producidos.</p>",
+    "html": "<p>Diseñe y ensamble la campaña completa para su producto combinando el kit de marca, el video editado, el plan de prefactibilidad y una automatización de captación.</p>\n<p><strong>Entregable:</strong> Un único documento con enlaces a los activos digitales producidos (Kit de Marca, video, prefactibilidad y formulario).</p>",
     "requiereAccion": true,
     "boton": "Marcar como completado y continuar",
-    "entregable": "Proyecto final del Módulo III: Plan de campaña AIDA documentado más enlaces a los activos digitales multimedia producidos.",
+    "entregable": "Un único documento con enlaces a los activos digitales producidos (Kit de Marca, video, prefactibilidad y formulario).",
     "evidencia": {
       "aceptaUrl": true,
       "aceptaNota": true,
@@ -1074,22 +1084,12 @@
   {
     "id": "m3-s12-u03",
     "semanaId": "m3-s12",
-    "orden": 3,
+    "orden": 4,
     "tipo": "hacer",
     "titulo": "Práctica Guiada",
-    "html": "<ol>\n<li>Redacte la secuencia de copys publicitarios y correos siguiendo el framework <strong>AIDA</strong> (Atención: gancho inicial, Interés: problema, Deseo: propuesta de valor, Acción: enlace de compra).</li>\n<li>Defina la ruta: anuncio en redes sociales → Google Forms → registro automático en CRM → correo de bienvenida.</li>\n<li>Cree el plan de lanzamiento de 7 días indicando qué publicar cada día y defina las metas clave de ventas y leads.</li>\n</ol>",
+    "html": "<p>Integrará todo lo del módulo en una campaña. Herramientas por paso: un <strong>LLM</strong> para los textos, <strong>Canva</strong> para los visuales, <strong>Google Forms</strong> para la captación y su <strong>CRM</strong> (Google Sheets o el que use) para el registro.</p>\n<ol>\n<li><strong>Redacte la secuencia con el marco AIDA</strong> (Atención = gancho inicial; Interés = el problema que resuelve; Deseo = su propuesta de valor; Acción = enlace o llamado de compra). Pida al LLM: <em>'Redacta 3 anuncios para redes y 2 correos siguiendo AIDA para [producto], tono [marca de la semana 9].'</em></li>\n<li><strong>Defina la ruta de captación:</strong> anuncio en redes sociales → formulario en Google Forms → registro automático en su CRM → correo de bienvenida.</li>\n<li><strong>Arme el plan de lanzamiento de 7 días:</strong> indique qué publicar cada día y fije las metas mínimas (ventas y *leads*).</li>\n</ol>\n<p><strong>Formato del entregable:</strong> entregue <strong>un único documento</strong> (Google Doc o PDF) que contenga: (1) el plan de campaña AIDA escrito, y (2) los <strong>enlaces</strong> a cada activo producido en el módulo —Kit de Marca, video, documento de prefactibilidad y formulario de captación—. No adjunte los archivos por separado: use enlaces dentro del documento.</p>",
     "requiereAccion": true,
     "boton": "Guardar evidencia y continuar"
-  },
-  {
-    "id": "m3-s12-u04",
-    "semanaId": "m3-s12",
-    "orden": 4,
-    "tipo": "entender",
-    "titulo": "Conceptos Clave",
-    "html": "<p>El embudo AIDA es el camino psicológico que recorre el cliente. La IA ayuda a redactar y estructurar, pero es la correcta integración de la campaña (mensajería automatizada, visuales consistentes, precio precalculado) lo que asegura la efectividad del embudo comercial.</p>",
-    "requiereAccion": false,
-    "boton": "Siguiente"
   },
   {
     "id": "m3-s12-u05",
